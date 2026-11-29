@@ -1,0 +1,49 @@
+def unify(x, y, substitution=None):
+    if substitution is None:
+        substitution = {}
+
+    if x == y:
+        return substitution
+
+    if isinstance(x, str) and x.islower():
+        return unify_var(x, y, substitution)
+
+    if isinstance(y, str) and y.islower():
+        return unify_var(y, x, substitution)
+
+    if isinstance(x, tuple) and isinstance(y, tuple):
+        if x[0] != y[0] or len(x) != len(y):
+            return None
+
+        for a, b in zip(x[1:], y[1:]):
+            substitution = unify(a, b, substitution)
+
+            if substitution is None:
+                return None
+
+        return substitution
+
+    return None
+
+
+def unify_var(var, value, substitution):
+    if var in substitution:
+        return unify(substitution[var], value, substitution)
+
+    if value in substitution:
+        return unify(var, substitution[value], substitution)
+
+    substitution[var] = value
+    return substitution
+
+
+expr1 = ("Knows", "x", "John")
+expr2 = ("Knows", "Mary", "y")
+
+result = unify(expr1, expr2)
+
+if result is not None:
+    print("Unification Successful")
+    print("Substitution:", result)
+else:
+    print("Unification Failed")
