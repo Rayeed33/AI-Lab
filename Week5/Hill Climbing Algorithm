@@ -1,0 +1,49 @@
+def hill_climbing(start, goal, graph, heuristic):
+    current = start
+    path = [current]
+
+    while current != goal:
+        neighbors = graph[current]
+
+        if not neighbors:
+            break
+
+        next_node = min(neighbors, key=lambda x: heuristic[x])
+
+        if heuristic[next_node] >= heuristic[current]:
+            break
+
+        current = next_node
+        path.append(current)
+
+    if current == goal:
+        print("Goal Reached!")
+    else:
+        print("Local Maximum or Goal Not Reached")
+
+    print("Path:", " -> ".join(path))
+
+
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E'],
+    'C': ['F', 'G'],
+    'D': [],
+    'E': ['H'],
+    'F': [],
+    'G': [],
+    'H': []
+}
+
+heuristic = {
+    'A': 7,
+    'B': 6,
+    'C': 5,
+    'D': 4,
+    'E': 3,
+    'F': 4,
+    'G': 6,
+    'H': 0
+}
+
+hill_climbing('A', 'H', graph, heuristic)
