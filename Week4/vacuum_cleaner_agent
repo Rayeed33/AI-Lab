@@ -1,0 +1,24 @@
+def vacuum_cleaner(location, environment):
+    print("Initial Environment:", environment)
+
+    while "Dirty" in environment.values():
+        if environment[location] == "Dirty":
+            print("Location", location, "is Dirty. Cleaning...")
+            environment[location] = "Clean"
+        else:
+            print("Location", location, "is already Clean.")
+
+        if location == "A":
+            location = "B"
+        else:
+            location = "A"
+
+    print("Final Environment:", environment)
+    print("All locations are Clean!")
+    
+environment = {
+    "A": "Dirty",
+    "B": "Dirty"
+}
+
+vacuum_cleaner("A", environment)
