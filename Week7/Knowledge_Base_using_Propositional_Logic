@@ -1,0 +1,23 @@
+from sympy import symbols
+from sympy.logic.boolalg import And, Or, Not, Implies
+from sympy.logic.inference import satisfiable
+
+P, Q, R = symbols('P Q R')
+
+knowledge_base = And(
+    Implies(P, Q),
+    Implies(Q, R),
+    P
+)
+
+query = R
+
+result = satisfiable(And(knowledge_base, Not(query)))
+
+if result == False:
+    print("The Knowledge Base entails the query.")
+else:
+    print("The Knowledge Base does not entail the query.")
+
+print("Knowledge Base:", knowledge_base)
+print("Query:", query)
