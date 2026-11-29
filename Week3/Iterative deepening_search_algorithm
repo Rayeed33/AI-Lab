@@ -1,0 +1,50 @@
+def depth_limited_search(graph, node, goal, depth):
+    if node == goal:
+        return [node]
+
+    if depth == 0:
+        return None
+
+    for neighbor in graph.get(node, []):
+        path = depth_limited_search(graph, neighbor, goal, depth - 1)
+
+        if path:
+            return [node] + path
+
+    return None
+
+
+def iterative_deepening_search(graph, start, goal, max_depth):
+    for depth in range(max_depth + 1):
+        print("Searching at depth:", depth)
+
+        result = depth_limited_search(graph, start, goal, depth)
+
+        if result:
+            return result
+
+    return None
+
+
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E'],
+    'C': ['F', 'G'],
+    'D': [],
+    'E': ['H'],
+    'F': [],
+    'G': [],
+    'H': []
+}
+
+start = 'A'
+goal = 'H'
+max_depth = 5
+
+result = iterative_deepening_search(graph, start, goal, max_depth)
+
+if result:
+    print("Goal Found!")
+    print("Path:", " -> ".join(result))
+else:
+    print("Goal not found")
